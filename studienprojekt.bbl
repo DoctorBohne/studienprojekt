@@ -1,0 +1,28 @@
+\begin{thebibliography}{}
+
+\bibitem[BA04]{XP}
+Beck, K. and Andres, C. (2004).
+\newblock {\em {Extreme Programming Explained: Embrace Change}}.
+\newblock 2. Edition.
+\newblock Addison-Wesley Longman, Amsterdam.
+
+\bibitem[{Deu}18]{DWD_Beau}
+{Deutscher Wetterdienst} (2018).
+\newblock {Beaufort-Skala}.
+\newblock
+  \url{https://www.dwd.de/DE/service/lexikon/Functions/glossar.html?lv2=100310&lv3=100390}.
+\newblock Abgerufen: 2018-07-31.
+
+\bibitem[GBO16]{CRISP}
+Gallagher, C.~V., Bruton, K., and O’Sullivan, D.~T. (2016).
+\newblock {Utilising the Cross Industry Standard Process for Data Mining to
+  Reduce Uncertainty in the Measurement and Verification of Energy Savings}.
+\newblock In: Tan, Y. and Shi, Y. (Eds.), {\em Data Mining and Big Data. DMBD
+  2016. Lecture Notes in Computer Science}, pages 48--58. Springer, Cham.
+
+\bibitem[HW05]{HUMMWIE_2005}
+Humm, B. and Wietek, F. (2005).
+\newblock {Architektur von Data Warehouses und Business Intelligence Systemen}.
+\newblock {\em Informatik Spektrum}, 28(1):3--14.
+
+\end{thebibliography}

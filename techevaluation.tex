@@ -1,0 +1,89 @@
+\section{Evaluation verschiedener Technologien}
+
+\subsection{Bildverarbeitung}
+
+Um die Nutzung von Bildverarbeitung für den Versuch der Lösung der Problemstellung 
+zu evaluieren muss zunächst verstanden werden wir sie funktioniert.
+Ein Bilderkennungsalgorithmus verwendet maschinelles Lernen und Deep-Learning-Algorithmen, um Objekte in einem Bild zu erkennen, 
+indem jedes einzelne Pixel analysiert wird. Der Prozess umfasst: Datensammlung (Bilder, Videos), Vorverarbeitung zur 
+Rauschentfernung, Training des Modells zur Merkmalsextraktion sowie anschließende Klassifizierung anhand vordefinierter 
+Kategorien. Moderne LLMs nutzen multimodale Ansätze und können so das "gesehene" leichter zuordnen und kategoriesieren. Sie greifen 
+dabei auf umfangreichere Trainingsdaten zurück, um Muster zu erkennen und Objekte präzise zu identifizieren.  
+
+Konkret im Anwendungsfall würde ein Einsatz mit der Hilfe von einer oder mehrerer Kameras erfolgen, die den zuvor festgelegten Bereich
+überwachen und so feststellen können ob sich die Gegenstände in dem definierten Raum befinden. Durch die Nutzung der Kameras ist es
+möglich Gegenstände zu erkennen, ohne das diese eine zusätzliche Kennung tragen müssten. Die Erkennung stößt an ihre Grenzen, wenn Gegenstände
+sich zwar im Raum, aber außerhalb der Sicht der Kameras befinden, wenn sie sich beispielsweise unter oder hinter anderen Gegenständen 
+befinden. Ein weiteres Hindernis wäre die eindeutige Zuordnung von Gegenständen, die ein ähnliches Aussehen haben und die benötigte 
+Internetverbindung oder Rechenleistung, die zur Verarbeitung und Erkennung notwendig wäre.
+
+%Gu et al. (2018/2024): "A review of convolutional neural networks in computer vision"
+\subsection{Infrarot Erkennung}
+
+Eine Infrarot-Erkennung funktioniert durch die Erfassung von Infrarotstrahlung, die von Objekten ausgesendet oder reflektiert wird. Dafür wird 
+Infrarotstrahlung, die außerhalb des menschlichen Sichtbereits liegt, ausgesendet. Diese Strahlung wird von Objekten bzw. speziellen Reflektoren
+die an den Gegenständen angebracht werden reflektiert und von Sensoren erfasst. Da die Reflektoren das Licht sehr stark zurückwerfen, heben sie sich
+von anderen Infrarotquellen bzw. Reflektionen stark ab. Um nun eine Zuordnung vornehmen zu können, werden auf den Reflektoren Muster 
+wie Striche oder Punkte, ähnlich zu Strich- und QR-Codes, hinzugefügt, die ausgewärtet werden können. Die Infrarot-Erkennung bietet den Vorteil, 
+dass sie auch bei schlechten Lichtverhältnissen funktioniert und relativ kostengünstig ist. Ähnlich zur Bilderkennung ist hier aber auch eine 
+direkte Sichtbarkeit des Reflektors notwendig, um eine Erkennung zu ermöglichen, denn wenn z.B. der Relektor an der Unterseite angebracht wird oder
+durch andere Gegenstände verdeckt wird, kann er nicht erkannt werden. Zudem könnte es zu Störungen durch andere Infrarotquellen, wie z.B.
+Sonnenlicht oder sehr heiße Gegenstände kommen, die die Erkennung erschweren oder unmöglich machen können. 
+
+Der Aufbau könnte wie Folgt aussehen: Auf den Gegenständen werden Reflektoren angebracht, ggf. auch mehrere pro Gegenstand, da sich deren Kosten
+sehr gering halten, um die Erkennung zu ermöglichen bzw. zu erleichtern. In dem definierten Raum werden Infrarot-Sensoren bzw. Infrarot-Kameras
+installiert, um eine möglichst große Abdeckung zu gewährleisten. Die Sensoren erfassen die reflektierte Infrarotstrahlung und analysieren die 
+Muster auf den Reflektoren, um die Gegenstände zu identifizieren und ihre Position im Raum zu bestimmen. Um die Gegenstände eindeutig identifizieren
+zu können, müssen diese den Reflektoren vorher zugeordnet werden.
+
+
+\subsection{Bluetooth Low Energy}
+
+Bluetooth Low Energy (BLE) ist eine drahtlose Kommunikationstechnologie, die mit Bluetooth 4.0 eingeführt wurde und besonders für 
+Geräte mit geringem Energiebedarf entwickelt wurde. Im Unterschied zu klassischem Bluetooth ist BLE nicht primär auf eine dauerhaft 
+hohe Datenübertragung ausgelegt, sondern auf kurze, energiearme Kommunikationsereignisse, etwa bei Sensoren, Wearables, Beacons oder 
+medizinischen Messgeräten. BLE arbeitet im weltweit nutzbaren 2,4-GHz-ISM-Band und nutzt ein eigenes Protokollkonzept mit kurzen 
+Sendeintervallen, Schlafphasen und sogenannten Advertising-Paketen, durch die Geräte Informationen aussenden oder eine Verbindung 
+anbahnen können. Ein zentrales Merkmal von BLE ist die Trennung zwischen Advertising und Connection Mode. Im Advertising-Modus sendet 
+ein Gerät kleine Datenpakete aus, ohne dass bereits eine feste Verbindung bestehen muss. Dadurch können andere Geräte, etwa Smartphones 
+oder Gateways, das Signal erkennen und bei Bedarf eine Verbindung herstellen. Nach dem Verbindungsaufbau werden Daten meist über das 
+Generic Attribute Profile (GATT) organisiert. Dabei stellt ein Gerät sogenannte Services und Characteristics bereit, über die Messwerte, 
+Zustände oder Steuerbefehle strukturiert übertragen werden können. Dieses Architekturprinzip macht BLE besonders geeignet für Anwendungen 
+im Internet of Things, bei denen kleine Datenmengen regelmäßig oder ereignisbasiert übertragen werden.
+Die geringe Leistungsaufnahme entsteht vor allem dadurch, dass BLE-Geräte nur kurz aktiv senden oder empfangen und sich ansonsten im 
+energiesparenden Schlafmodus befinden. Studien zeigen, dass BLE für viele Sensornetzwerk- und IoT-Anwendungen energieeffizient ist, 
+weil pro Kommunikationsvorgang nur kleine Datenmengen übertragen werden und die Funkaktivität zeitlich stark begrenzt bleibt. 
+Dadurch eignet sich BLE besonders für batteriebetriebene Geräte wie Fitnessarmbänder, Temperatur- oder Bewegungssensoren, digitale 
+Schlüssel, Tracking-Tags und medizinische Monitoring-Systeme.
+
+Für einen Versuchsaufbau würden an jedem Gegenstand, der überwacht werden soll, ein BLE-Tag angebracht, das regelmäßig Advertising-Signale aussendet.
+Diese Signale enthalten Informationen über die Identität des Tags und können von BLE-fähigen Geräten, wie Smartphones oder Gateways empfangen und 
+ausgewertet werden. Da die Reichweite für den Anwendungsfall mit bis zu 100m deutlich über dem benötigten Bereich liegt, ist die
+Positionserfassung von erhöhter Bedeutung, um sicherzustellen, dass auch wirklich nur die Gegenstände im definierten Raum erfasst werden.
+Abgesehen von den Advertising-Signalen und einer möglichen Verbindung zu den Tags, kann die Signalstärke erfasst werden und so mit Hilfe
+von mehreren BLE-Empfängern (mind. 3), die Position der Tags im Raum bestimmt werden. Der Algorithmus zur Positionsbestimmung könnte
+auf der Triangulation basieren, und so ähnlich zu GPS die Position der Tags im Raum bestimmen. Ein großer Nachteil von BLE ist,
+dass die Tags aktiv sein müssen, da sie Energie brauchen um ihre Signale auszusenden. Das bedeutet, dass die Tags regelmäßig
+aufgeladen oder ausgetauscht werden müssen, sowie dass ihre Größe problematisch sein könnte, wenn sie an kleinen Gegenständen und
+Gebrauchsgegenständen angebracht werden sollen.
+
+Gomez, C., Oller, J., & Paradells, J. (2012). Overview and Evaluation of Bluetooth Low Energy: An Emerging Low-Power Wireless Technology. Sensors, 12(9), 11734–11753.
+
+Siekkinen, M., Hiienkari, M., Nurminen, J. K., & Nieminen, J. (2012). How Low Energy is Bluetooth Low Energy? Comparative Measurements with ZigBee/802.15.4. IEEE.
+
+Bluetooth SIG. (o. D.). The Bluetooth® Low Energy Primer. Bluetooth Special Interest Group.
+
+Bluetooth SIG. (o. D.). Bluetooth Technology Overview. Bluetooth Special Interest Group.
+
+\subsection{Ultra Wide Band}
+
+\subsection{UHF-RFID}
+UHF-RFID bezeichnet eine Form der Radio-Frequency Identification im Ultrahochfrequenzbereich, typischerweise im Bereich von etwa 860 
+bis 960 MHz. Das System besteht aus einem Lesegerät, einer Antenne und einem RFID-Tag. Besonders verbreitet sind passive UHF-RFID-Tags, 
+die keine eigene Energiequelle besitzen. Stattdessen gewinnt der Tag die benötigte Betriebsenergie aus dem elektromagnetischen Feld des 
+Lesegeräts. Sobald der Tag ausreichend Energie erhält, kann sein integrierter Schaltkreis aktiviert werden und gespeicherte 
+Identifikationsdaten übertragen.
+Die Datenübertragung erfolgt bei passiven UHF-RFID-Systemen meist über Backscatter-Kommunikation. Dabei erzeugt der Tag kein 
+eigenes starkes Funksignal, sondern verändert gezielt seine Antennenimpedanz. Dadurch wird ein Teil des vom Lesegerät ausgesendeten 
+Signals unterschiedlich reflektiert. Diese modulierte Rückstreuung kann vom Lesegerät empfangen und als digitale Information 
+ausgewertet werden.

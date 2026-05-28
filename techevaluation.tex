@@ -75,15 +75,22 @@ Bluetooth SIG. (o. D.). The Bluetooth® Low Energy Primer. Bluetooth Special Int
 
 Bluetooth SIG. (o. D.). Bluetooth Technology Overview. Bluetooth Special Interest Group.
 
-\subsection{Ultra Wide Band}
-
 \subsection{UHF-RFID}
-UHF-RFID bezeichnet eine Form der Radio-Frequency Identification im Ultrahochfrequenzbereich, typischerweise im Bereich von etwa 860 
-bis 960 MHz. Das System besteht aus einem Lesegerät, einer Antenne und einem RFID-Tag. Besonders verbreitet sind passive UHF-RFID-Tags, 
-die keine eigene Energiequelle besitzen. Stattdessen gewinnt der Tag die benötigte Betriebsenergie aus dem elektromagnetischen Feld des 
-Lesegeräts. Sobald der Tag ausreichend Energie erhält, kann sein integrierter Schaltkreis aktiviert werden und gespeicherte 
-Identifikationsdaten übertragen.
-Die Datenübertragung erfolgt bei passiven UHF-RFID-Systemen meist über Backscatter-Kommunikation. Dabei erzeugt der Tag kein 
-eigenes starkes Funksignal, sondern verändert gezielt seine Antennenimpedanz. Dadurch wird ein Teil des vom Lesegerät ausgesendeten 
-Signals unterschiedlich reflektiert. Diese modulierte Rückstreuung kann vom Lesegerät empfangen und als digitale Information 
-ausgewertet werden.
+Die UHF-RFID-Technologie basiert auf der RFID-Technologie die in unserem Alltag bereits voll angekommen ist, wie z.B. in Form von kontaktlosen 
+Zahlungen oder schlüssellosen Zugangssystemen. Hierbei gibt es, ähnlich zu BLE, einen Empfänger bzw. einen Reader, der die Signale der Tags
+empfängt und auswertet, und einen Tag, der genau diese aussendet. Konkret sendet der Reader ein elektromagnetisches Signal bzw. Feld aus, das den
+Tag mit Strom versorgt. Dieser nutzt diese Energie um das Feld so zu verändern, das die Identifikationsdaten enthält. Die Frequenz des
+Feldes ist relevant da auf der gleichen Frequenz der Tag sendet, und so die Datenübertragung ermöglicht. Um die Funktion zu gewährleisten muss
+zusätzlich die Phasenverschiebung betrachtet werde, die ebenfalls übereinstimmen muss. Der beschriebene Ablauf gilt vor allem für passive Tags,
+kann aber auf die aktive Variante übertragen werden. Diese verstärken das Signal zusätzlich, da sie eine eigene Energiequelle besitzen, und 
+können so auch über größere Distanzen kommunizieren, denn die Distanz zwischen Tag und Reader ist bei passiven Tags im klassischen RFID-System,
+welches auf 13,56 MHz arbeitet, auf wenige Zentimeter begrenzt. UHF-RFID arbeitet hingegen im Ultrahochfrequenzbereich, zwischen 860 und 960 MHz,
+was die Reichweite massivst erhöht. Die Reichweite ist sehr stark von der Größe bzw. Lesitungsfähigkeit der Antenne und der Größe der Tags abhängig.
+Elektrisch leitende Materialien können die Reichweite stark beeinträchtigen, da sie die elektromagnetischen Wellen absorbieren oder reflektieren.
+
+Im Anwendungsfall würde ähnlich zu BLE an jedem Gegenstand ein UHF-RFID-Tag angebracht, das von einem oder mehreren Readern erfasst wird. Diese Reader
+würden im Raum strategisch platziert werden, um die bestmögliche Abdeckung zu gewährleisten. Bei der UHF-RFID-Technologie kann ein ähnliches Verfahren
+angewandt werden um die Position der Tags zu bestimmen, wenn die Reichweiten der Reader ausreichend sind, um die Tags zu erfassen.
+
+
+

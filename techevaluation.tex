@@ -28,7 +28,8 @@ wie Striche oder Punkte, ähnlich zu Strich- und QR-Codes, hinzugefügt, die aus
 dass sie auch bei schlechten Lichtverhältnissen funktioniert und relativ kostengünstig ist. Ähnlich zur Bilderkennung ist hier aber auch eine 
 direkte Sichtbarkeit des Reflektors notwendig, um eine Erkennung zu ermöglichen, denn wenn z.B. der Relektor an der Unterseite angebracht wird oder
 durch andere Gegenstände verdeckt wird, kann er nicht erkannt werden. Zudem könnte es zu Störungen durch andere Infrarotquellen, wie z.B.
-Sonnenlicht oder sehr heiße Gegenstände kommen, die die Erkennung erschweren oder unmöglich machen können. 
+Sonnenlicht oder sehr heiße Gegenstände kommen, die die Erkennung erschweren oder unmöglich machen können. Da es sich lediglich um Relektoren handelt,
+ist außerdem eine Infrarot-Quelle zunächst notwendig.
 
 Der Aufbau könnte wie Folgt aussehen: Auf den Gegenständen werden Reflektoren angebracht, ggf. auch mehrere pro Gegenstand, da sich deren Kosten
 sehr gering halten, um die Erkennung zu ermöglichen bzw. zu erleichtern. In dem definierten Raum werden Infrarot-Sensoren bzw. Infrarot-Kameras
@@ -92,5 +93,50 @@ Im Anwendungsfall würde ähnlich zu BLE an jedem Gegenstand ein UHF-RFID-Tag an
 würden im Raum strategisch platziert werden, um die bestmögliche Abdeckung zu gewährleisten. Bei der UHF-RFID-Technologie kann ein ähnliches Verfahren
 angewandt werden um die Position der Tags zu bestimmen, wenn die Reichweiten der Reader ausreichend sind, um die Tags zu erfassen.
 
+
+\subsection{Vergleich}
+Im Folgenden werden die zuvor beschriebenen Konzepte miteinander verglichen um eine Entschiedung treffen zu können, auf welcher Grundlage die 
+Lösung aufgebaut werden soll. Als Grundlage für den Vergleich dienen die zuvor definierten und beschriebenen Anforderungen, diese sind allerdings
+unterschiedlich gewichtet, sodass kein einheitliches Bewertungsschema verwendet werden kann. Die Anforderung, dass die Inforamtionen mobil verfügbar sein müssen,
+hat keinen Einfluss auf die Auswahl der Technologie, da der Weg der Informationen nach dem Erfassen zur mobilen App, unabhängig von der Form der Erfassung ist.
+
+Zuächst ist die Reichweite der Technologien zu betrachten, da diese die Grundlage für die Überwachung der Gegenstände bildet. BLE bietet vergleichbar
+hohe Reichweiten, die weit über den Anwendungsraum hinausgehen und bleibt dabei auch sehr konstant in der Qualität der Erkennnung. Bei der Erfassung der Gegenstände
+mit Hilfe von Bildverarbeitung ist die Reichweite stark von den Gegebenheiten abhängig sein, denn wenn ein Gegenstand durch einen anderen verdeckt wird, kann 
+die Erkennung schon auf unbegrenzt kurzer Reichweite fehl schlagen. Außerdem wird die Reichweite durch die Auflösung des Videomaterials begrenzt, 
+da weiter entfernte Gegenstände nicht kleiner wirken und somit schwerer erkennbar sind. Ähnliche Probleme treten bei der Infrarot-Erkennung auf, die
+zwar mit schlechten Lichtverhältnissen umgehen kann, aber auch eine direkte Sichtbarkeit der Reflektoren notwendig ist. Die Reichweite zur Erkennung
+mit Hilfe von UHF-RFID ist sehr kontextabhängig. Zum einen sind, verglichen mit dem zu erfassenden Raum, hohe Reichweiten (bis zu 12m) möglich dafür werden
+allerdings große Tags benötigt, die die praktikabilität der Lösung stark beeintrachtigen können. Außerdem können die Reichweiten durch die
+Größe der Sender und Empfangsantennen, sowie durch die Umgebung stark beeinflusst werden. Aufgrund der Kostenlimitierung ist nicht mit einer effektiven
+Reichweite von mehr als 3m zu rechnen. Insgesamt bietet BLE die beste und zugleich verlässlichste Reichweite, welche vorallem durch die aktiven Tags
+erreicht werden. Die Reichweite von BLE ist hierbei sehr abhängig von der verwendeten Hardware während die Reichweiten der anderen Technologien
+mit deren generellen Schwächen einhergehen. 
+Die Kosten des gesamten Systems sind ebenfalls ein entscheidender Faktor bei der Auswahl der zu verwendenden Technologie. BLE-Tags sind im Vergleich
+die teuersten und die größten und den Tags, da sie eine eigene Energiequelle benötigen. Letztendlich beläuft sich ein Tag auf ca 5-10€, was um ein vielfaches
+höher ist als die Kosten von Infrarot-Reflektoren oder passiven UHF-RFID-Tags, die bei 10-20 Cent pro Stück liegen bzw. der Bildverarbeitung, welche
+vollkommen ohne Tags auskommt. 
+Bei den Kosten muss allerdings auch noch die weitere Hardware zur Erkennung berücksichigt werden: Die BLE-Technologie kommt den hohen Kosten der Tags
+entgegen, da die benötigten Empfänger, wie Smartphones oder Gateways, welche z.B. durch einen ESP32 realisiert werden können, sehr günstig oder bereits vorhanden sind.
+Die Infrarot-Erkennung hingegen benötigt spezielle Sensoren/Kameras, um die Reflektoren zu erfassen, welche eine Auflösung benötigen, die hoch genug ist,
+um die Tags auch eindeutig identifizieren zu können. Außerdem werden zusätlich Infrarot-Quellen benötigt, um die Relektoren für die Kameras erst sichtbar zu
+machen. Zur Bilderkennung werden ebenfalls Kameras mit einer hohen Auflösung benötigt, sowie Rechnerhardware die diese zuverlässig und schnell verarbeiten kann. 
+Wie bereits beschrieben, spielt bei dem Einsatz von UHF-RFID die verwendete Hardware eine große Rolle, was sich auch in den Kosten wiederspiegelt. Günstige
+Reader die mit einem ESP32 genutzt werden können, haben auf dem Konsumentenmarkt bereits Preise ab 70€, was den Preis des gesamten Systems nach oben treibt.
+Für ein System zur Erkennung von 20 Gegenständen, in dem beschriebenen Raum, wurden folgende Kosten überschlagen: Für die BLE-Technologie würden die Kosten bei ca 150€
+liegen, und somit deutlich unter den Kosten der anderen Technologien. Bei der Infrarot-Erkennung lassen sich die Kosten nur schwer ermitteln, da
+noch unklar ist, welche Qualität bei den Sensoren benötigt werden und wieviele. Ähnliches gilt für die Bildverarbeitung, welche allerdings die Kosten für 
+die Lichtquellen und Tags einspart. Die Kosten für die UHF-RFID Technologie für ein vollständiges System könnten bei ca 300€ liegen, was aber einen
+erheblichen Spielraum bietet.
+Da eine grundlegende Anforderung die Nutzung von passiven Tags ist, scheiden die BLE-Tags und aktiven UHF-RFID-Tags aufgrund ihrer aktiven Natur bereits aus, obwohl
+sie in Bezug auf die Reichweite und die Zuverlässigkeit der Erkennung sehr gute Vorraussetzungen bieten. Die Infrarot-Erkenung sowie die Bildverarbeitung
+haben ähnliche Schwächen. Bei ihnen ist zu erwarten, dass die Erkennung unzuverlässig ist oder der Nutzer sich konkret mit der Positionierung der Gegenstände
+auseinandersetzen muss, was dem Use-Case bei dem dem Nutzer Aufwand abgenommen werden soll, widerspricht. Verbleibend ist die UHF-RFID-Technologie, welche
+mit passiven kostengünstigen Tags arbeiten kann und dabei nicht auf eine direkte Sichtbarkeit angewiesen ist. Sie bietet Möglichkeiten bezüglich der Reichweite,
+die für den benötigten Raum ausreichend sein könnten, allerdings stark von der Hardware abhängig sind, was sich auf die Kosten und die Zuverlässigkeit auswirkt. 
+Die UHF-RFID-Technologie bietet die besten Vorraussetzungen, um die Anforderungen zu erfüllen, ob dies sich auch in der Praxis bewahrheitet, bleibt zu überprüfen.
+
+Abschließend wurde die UHF-RFID-Technologie als Grundlage ausgewählt um eine Lösung für die Problemstellung zu entwickeln bzw. anzustreben.
+Diese Vorüberlegungen sind das Fundament für die darauffolgende Entwicklung.
 
 

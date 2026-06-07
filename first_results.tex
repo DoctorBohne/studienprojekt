@@ -1,0 +1,14 @@
+\subtopic{First tests}
+
+Die Techevaluation war die Grundlage um die Entwicklung eines Prototyps planen und beginnen zu können. Da der Stakeholder bereits im Besitz eines UHF-RFID-Readers
+ist, können erste Tests zur Inbetriebnahme des Readers durchgeführt werden. Um die Funktionalität erfolgreich testen zu können, werden UHF-RFID-Tags benötigt, die
+vom Elektroniklabor der Hochschule zu Beginn zur Verfügung gestellt werden. Bei der Inbetriebnahme wurde zunächst versucht die Firmware des Herrstellers des Readers zu
+verwenden. Da dies allerdings nicht geglückt ist, wurden die Daten manuell ausgelessen und verarbeitet. Der Reader sendet und verarbeitet komplexe Datenpakete, sodass
+die Verbindung der seriellen Schnittstellen des Microcontrollers verwendet werden müssen, um eine stabile Kommunikation zu ermöglichen. Der zu Anfang verwendete Arduino Uno
+verfügt allerdings nur über eine serielle Schnittstelle, die mit der USB-Schnittstelle verbunden ist, um die Daten an den Computer zu übertragen. Mit diesem Microcontroller
+ist die Inbetriebnahme des Readers nicht möglich, da die Schnittstelle gleichzeitig für die Datenübertragung mit dem Computer verwendet wird. Um die Inbetriebnahme zu testen
+wird ein Arduino Due verwendet, der von der Hochschule zur Verfügung gestellt wird und über zwei serielle Schnittstellen verfügt. Mit diesem improvisierten Setup können
+erste Tests bezüglich der Reichweite und Abdeckung durchgeführt werden:
+Es konnte eine maximale Reichweite von 1,5m erreicht werden, wobei diese vor allem direkt über bzw. direkt unter dem Reader erreicht wird. Für die Erkennung neben dem 
+Reader werden deutlich geringe Reichweiten von bis zu 80cm erreicht. Dies zeigt, dass die Erkennung nicht direkt als einheitliche Sphere gesehen und verwendet werden kann,
+sondern die konkrete Abdeckung ermittelt werden muss um die konkrete Abdeckung für einen Raum zu planen.
